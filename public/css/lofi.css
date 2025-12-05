@@ -1,0 +1,491 @@
+/* --- Root Variables & Base Styling --- */
+:root {
+    --color-bg-dark: #1A1A2E; /* Deep Blue/Purple */
+    --color-bg-medium: #16213E; /* Slightly lighter dark blue */
+    --color-bg-light: #2C3558; /* Even lighter dark blue for cards/elements */
+    --color-accent-primary: #E0B300; /* Muted Yellow/Gold */
+    --color-text-light: #E0E0E0; /* Off-white for main text */
+    --color-text-muted: #A0A0A0; /* Lighter grey for secondary text */
+    --color-text-dark: #333333; /* Dark for accents */
+
+    --font-primary: 'VT323', monospace;
+    --font-secondary: 'VT323ss', monospace;
+}
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: var(--font-primary);
+    background-color: var(--color-bg-dark); /* Latar belakang utama */
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Mencegah scroll horizontal yang tidak diinginkan */
+}
+
+body::-webkit-scrollbar {
+  display: none;                  /* Webkit (Chrome, Safari, Edge) */
+}
+
+/* Gradient animation keyframes */
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Layer untuk partikel */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+    opacity: 0.5; /* Sesuaikan transparansi agar konten tetap jelas */
+}
+
+/* Wrapper untuk konten utama halaman */
+.main-page-wrapper {
+    max-width: 1200px; /* Batasi lebar konten utama */
+    margin: 0 auto; /* Tengah di halaman */
+    padding: 20px;
+}
+
+h1, h2 {
+    font-family: var(--font-secondary);
+    color: var(--color-accent-primary);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 3.2em;
+    margin-top: 40px;
+    text-shadow:
+        0 0 3px rgba(255, 255, 255, 0.6),
+        0 0 6px rgba(255, 255, 255, 0.4),
+        0 0 10px var(--color-accent-primary, rgba(224, 179, 0, 0.5));
+}
+
+h2 {
+    font-size: 2em;
+    text-shadow: 0 0 8px rgba(224, 179, 0, 0.3);
+}
+
+/* --- Filter Form Styling --- */
+.form-container {
+    background-color: var(--color-bg-medium);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column; /* Default stack vertically */
+    gap: 0px; /* Jarak antar grup/tombol */
+}
+
+.form-group {
+    display: flex;
+    gap: 10px;
+    margin: auto;
+    max-width: 902px;
+    margin-bottom: 30px;
+}
+
+.form-label {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--color-accent-primary);
+    margin-bottom: 5px;
+    display: block; /* Agar label di atas select */
+}
+
+.form-select {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--color-bg-light);
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: var(--color-text-light);
+    font-size: 1em;
+    -webkit-appearance: none; /* Hapus panah default di Chrome/Safari */
+    -moz-appearance: none;    /* Hapus panah default di Firefox */
+    appearance: none;         /* Hapus panah default */
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23E0B300%22%20d%3D%22M287%2069.9a17.6%2017.6%200%200%200-24.7%200L146.2%20186.7%2029.3%2069.9a17.6%2017.6%200%200%200-24.7%2024.7l130%20129.9c.8.8%201.7%201.5%202.7%202.1%201.2.6%202.4%201%203.7%201%201.3%200%202.6-.3%203.7-1%201-.6%202-.9%202.7-2.1l130-129.9c19-19%2019-49.8%200-68.8z%22%2F%3E%3C%2Fsvg%3E'); /* Panah kustom */
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-select:hover {
+    border-color: var(--color-accent-primary);
+}
+
+.form-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(224, 179, 0, 0.3);
+}
+
+.placeholder-option {
+    color: var(--color-text-muted); /* Warna placeholder lebih redup */
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Tombol bisa pecah baris di mobile */
+}
+
+.form-button {
+    background-color: var(--color-accent-primary);
+    color: var(--color-text-dark);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px; /* Bentuk pil */
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.form-button:hover {
+    background-color: #ffd700;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Content Container (Video Player + Song List) --- */
+.content-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Video 2/3, Daftar Lagu 1/3 */
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.video-container {
+    background-color: var(--color-bg-medium);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.now-playing {
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+#status {
+    text-shadow: 0 0 8px rgba(224, 179, 0, 0.3);
+    font-size: 1.5em;
+    margin: 0;
+}
+
+#player {
+    position: relative;
+    width: 100%;
+    /* Aspect ratio 16:9 for responsive video */
+    padding-bottom: 56.25%; /* 16:9 aspect ratio (height / width * 100%) */
+    height: 0;
+    overflow: hidden;
+    background-color: #000;
+    border-radius: 8px; /* Rounded corners for the player */
+}
+
+#player iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+}
+
+.song-list-section { /* Wrapper untuk Daftar Lagu */
+    scrollbar-width: thin; /* 'auto' atau 'thin' */
+    scrollbar-color: #6a82fb #2b3a58; /* warna_thumb warna_track */    
+    background-color: var(--color-bg-medium);
+    border: 2px solid var(--color-bg-medium);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    overflow-y: auto; /* Untuk scrolling daftar lagu jika banyak */
+    overflow-x: hidden;
+    max-height: 500px; /* Batasi tinggi maksimal */
+}
+/* Webkit-based browser (Chrome, Edge, Safari) */
+.song-list::-webkit-scrollbar {
+  width: 6px;                     /* Lebar scrollbar */
+}
+
+.song-list::-webkit-scrollbar-track {
+  background: #2c3e50;            /* Warna track */
+}
+
+.song-list::-webkit-scrollbar-thumb {
+  background-color: #6a82fb;      /* Warna thumb */
+  border-radius: 10px;            /* Bulatkan ujung */
+  border: 1px solid #2c3e50;      /* Tambahan: outline kecil jika mau */
+}
+
+/* ====== Optional: Hover effect untuk scrollbar thumb ====== */
+.song-list::-webkit-scrollbar-thumb:hover {
+  background-color: #6a82fb;
+}
+
+.song-list-section h2 {
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+/* Styling untuk daftar UL */
+ul.song-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual song item styling (ini bisa di merge/dikoordinasikan dengan chatbox.css jika ada duplikasi) */
+.song-list .song-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: var(--color-bg-light);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.song-list .song-item:hover {
+    background-color: #3C4A70; /* Warna sedikit lebih terang saat hover */
+    transform: translateY(-2px);
+}
+
+.song-list .song-thumbnail {
+    width: 120px; /* Gunakan jika terpaksa */
+    height: 80px;/* Diperkecil dari 60px, menjaga rasio 3:2 */
+    object-fit: cover;
+    margin-right: 10px; /* Kurangi sedikit margin agar tidak terlalu jauh */
+    border-radius: 4px;
+}
+
+.song-list .song-info {
+    flex-grow: 1;
+}
+
+.song-list .song-info strong {
+    display: block;
+    font-size: 1.05em;
+    color: var(--color-text-light);
+    margin-bottom: 4px;
+}
+
+.song-list .song-info small {
+    font-size: 0.85em;
+    color: var(--color-text-muted);
+}
+
+.lofi-notification-popup {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: rgba(30, 30, 60, 0.9);
+    border: 2px solid #8c734b;
+    border-radius: 5px;
+    padding: 10px 15px;
+    color: #e0e0e0;
+    font-family: 'PixelatedFont', monospace; /* Pastikan font ini mendukung emoji */
+    font-size: 0.9em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 200px;
+    max-width: 300px;
+    animation: fadeInLofi 0.5s ease-out;
+}
+
+.lofi-notification-popup.hidden {
+    animation: fadeOutLofi 0.5s ease-in forwards;
+}
+
+/* MODIFIKASI UNTUK EMOTIKON */
+.notification-icon {
+    /* Hapus properti background-image, background-size, background-repeat */
+    width: auto; /* Biarkan lebar menyesuaikan konten */
+    height: auto; /* Biarkan tinggi menyesuaikan konten */
+    font-size: 1.8em; /* Ukuran emotikon */
+    line-height: 1; /* Pastikan tinggi baris sesuai */
+    padding-right: 5px; /* Sedikit spasi antara emotikon dan teks */
+}
+
+.notification-content {
+    flex-grow: 1;
+}
+
+.close-notification-btn {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 0 5px;
+}
+.close-notification-btn:hover {
+    color: #fff;
+}
+
+/* Keyframes untuk animasi */
+@keyframes fadeInLofi {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOutLofi {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(20px); }
+}
+
+/* SweetAlert2 Custom Styling for Lofi Theme */
+        .swal2-popup {
+            background-color: #2d3748 !important; /* Lighter dark background for popup */
+            color: #e2e8f0 !important; /* Light text */
+            border-radius: 1rem !important; /* More rounded corners */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1) !important;
+            border: 1px solid #4a5568 !important; /* Subtle border */
+        }
+
+        .swal2-title {
+            color: #e2e8f0 !important; /* Light text for title */
+            font-family: 'Inter', sans-serif !important;
+            font-weight: bold !important;
+        }
+
+        .swal2-content {
+            color: #cbd5e0 !important; /* Slightly muted light text for content */
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        .swal2-styled.swal2-confirm {
+            background-color: #63b3ed !important; /* Blue button */
+            color: white !important;
+            border-radius: 0.75rem !important;
+            font-weight: bold !important;
+            transition: background-color 0.2s !important;
+            box-shadow: none !important; /* Remove default shadow */
+        }
+
+        .swal2-styled.swal2-confirm:hover {
+            background-color: #4299e1 !important; /* Darker blue on hover */
+        }
+
+        /* Optional: Style for the close button if enabled */
+        .swal2-close {
+            color: #a0aec0 !important; /* Muted color for close icon */
+        }
+
+        /* Optional: Hide or re-style icons if they don't fit lofi */
+        .swal2-icon {
+            /* You can hide icons if you prefer a very minimalist look */
+            /* display: none !important; */
+            /* Or change their color to be more subtle */
+            border-color: #63b3ed !important; /* Example: make border blue */
+            color: #63b3ed !important; /* Example: make icon blue */
+        }
+        .swal2-icon.swal2-warning {
+             border-color: #d69e2e !important; /* Yellow for warning icon */
+             color: #d69e2e !important;
+        }
+        .swal2-icon.swal2-error {
+             border-color: #e53e3e !important; /* Red for error icon */
+             color: #e53e3e !important;
+        }
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .content-container {
+        grid-template-columns: 1fr; /* Stack video and song list vertically */
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+    }
+    h2 {
+        font-size: 1.5em;
+    }
+    .form-container, .video-container, .song-list-section {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+    .form-group {
+        grid-template-columns: 1fr; /* Stack form elements vertically */
+    }
+    .form-button {
+        width: 100%; /* Tombol memenuhi lebar di mobile */
+        margin-bottom: 10px; /* Jarak antar tombol */
+    }
+    .form-buttons {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+    }
+    .form-container, .video-container, .song-list-section {
+        border-radius: 8px;
+    }
+    .form-select, .form-button {
+        font-size: 0.9em;
+        padding: 10px;
+    }
+    .song-list .song-item {
+        flex-direction: column; /* Stack thumbnail and info */
+        align-items: flex-start;
+    }
+    .song-list .song-thumbnail {
+        width: 100%;
+        height: auto;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}

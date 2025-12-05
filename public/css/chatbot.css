@@ -1,0 +1,209 @@
+/* public/css/chatbox.css */
+
+/* Penting: Pastikan variabel CSS dari recommendation_lofi.css juga tersedia di sini,
+   atau file ini dimuat SETELAH recommendation_lofi.css jika Anda ingin menggunakan variabel dari sana.
+   Alternatif terbaik adalah mendefinisikan variabel di satu tempat (misalnya di :root body atau di recommendation_lofi.css)
+   dan pastikan keduanya mengakses variabel yang sama. */
+
+:root {
+    /* Variabel-variabel ini sebaiknya didefinisikan di recommendation_lofi.css
+       dan dimuat sebelum chatbox.css, atau Anda bisa menaruhnya di sini juga
+       jika chatbox.css adalah file CSS utama Anda.
+       Untuk memastikan, saya akan tetap menuliskan contohnya di sini,
+       tapi jika ada duplikasi, hapus dari sini dan biarkan dari recommendation_lofi.css */
+    --primary-bg: #1a1a2e; /* Dark background */
+    --secondary-bg: #282846; /* Slightly lighter for containers */
+    --text-color: #e0e0e0; /* Light gray text */
+    --accent-color: #6a0572; /* Purple accent */
+    --button-hover: #9b59b6; /* Lighter purple on hover */
+    --border-color: #4a4a6e; /* Border for elements */
+    --shadow-light: rgba(0, 0, 0, 0.3);
+    --shadow-dark: rgba(0, 0, 0, 0.6);
+    --form-button-bg: #ffcc00; /* Yellow button */
+    --form-button-color: #121212; /* Dark text for yellow button */
+    --form-button-hover: #ffd700; /* Lighter yellow on hover */
+}
+
+/* Chatbox Container */
+.chatbox-container {
+    position: fixed;
+    bottom: 10px; /* Jarak dari bawah */
+    right: 20px; /* Jarak dari kanan */
+    width: 300px;
+    max-height: 480px;
+    background: var(--secondary-bg); /* Background dari tema utama */
+    border-radius: 12px; /* Sudut membulat */
+    box-shadow: 0 8px 15px var(--shadow-dark); /* Bayangan */
+    overflow: hidden;
+    display: flex; /* Menggunakan flexbox untuk tata letak internal */
+    flex-direction: column;
+    font-family: 'Open Sans', sans-serif; /* Font konsisten */
+    z-index: 1000; /* Pastikan di atas */
+    /* display: none; */ /* Tambahkan ini jika Anda ingin chatbox tersembunyi secara default */
+}
+
+/* Chatbox Header */
+.chatbox-header {
+    background: var(--accent-color); /* Warna ungu dari tema utama */
+    padding: 15px 20px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--text-color); /* Teks terang */
+    cursor: grab; /* Kursor untuk draggable */
+    position: relative; /* Penting untuk tombol silang */
+    font-size: 1.1em;
+    border-bottom: 1px solid var(--border-color);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Tombol Tutup Chatbox (X) */
+.chatbox-close {
+    position: absolute;
+    top: 50%; /* Posisikan vertikal di tengah header */
+    right: 15px; /* Jarak dari kanan */
+    transform: translateY(-50%); /* Menyesuaikan posisi vertikal */
+    background: none;
+    border: none;
+    font-size: 1.8em; /* Ukuran besar */
+    cursor: pointer;
+    color: var(--text-color); /* Warna terang agar terlihat */
+    font-weight: bold;
+    line-height: 1;
+    padding: 0;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.chatbox-close:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1); /* Efek zoom */
+}
+
+/* Chatbox Body (Area Pesan) */
+.chatbox-body {
+    flex: 1; /* Akan mengisi sisa ruang vertikal */
+    min-height: 200px; /* Tinggi minimal area pesan */
+    overflow-y: auto; /* Scroll jika pesan banyak */
+    scrollbar-width: thin; /* 'auto' atau 'thin' */
+    scrollbar-color: #6a82fb #2b3a58; /* warna_thumb warna_track */    
+    padding: 15px;
+    background: var(--primary-bg); /* Background paling gelap */
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Jarak antar bubble pesan */
+    scroll-behavior: smooth;
+}
+
+/* Base style untuk setiap pesan */
+.chatbox-body .message {
+    padding: 12px;
+    border-radius: 18px; /* Bubble membulat */
+    max-width: 85%; /* Batasi lebar pesan */
+    word-wrap: break-word; /* Pecah baris teks panjang */
+    line-height: 1.4;
+    font-size: 0.95em;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Pesan dari Chatbot (AI) - di kiri */
+.chatbox-body .message.bot {
+    background-color: #3a3a5e; /* Warna ungu-gelap muda */
+    color: var(--text-color);
+    align-self: flex-start; /* Ke kiri */
+    border-bottom-left-radius: 4px; /* Sudut bawah kiri lebih kotak */
+}
+
+/* Pesan dari User - di kanan */
+.chatbox-body .message.user {
+    background-color: var(--accent-color); /* Warna ungu dari tema utama */
+    color: #fff; /* Teks putih */
+    align-self: flex-end; /* Ke kanan */
+    border-bottom-right-radius: 4px; /* Sudut bawah kanan lebih kotak */
+}
+
+/* Paragraf di dalam pesan */
+.chatbox-body .message p {
+    margin: 0;
+}
+
+/* Loading message */
+.loading-message {
+    background-color: #4a4a6e; /* Warna serasi */
+    color: #bbb;
+    font-style: italic;
+    align-self: flex-start;
+    padding: 12px;
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Chatbox Input (Footer) */
+.chatbox-input {
+    display: flex; /* Untuk input dan tombol kirim */
+    border-top: 1px solid var(--border-color); /* Border atas */
+    background: var(--secondary-bg); /* Background area input */
+    padding: 8px; /* Padding di sekitar input dan tombol */
+    gap: 8px; /* Jarak antar input dan tombol */
+}
+
+.chatbox-input input {
+    flex: 1; /* Mengisi ruang yang tersedia */
+    padding: 10px 15px; /* Padding input */
+    border: none;
+    background: var(--primary-bg); /* Background input text field */
+    color: var(--text-color);
+    outline: none; /* Hilangkan outline fokus */
+    font-size: 1em;
+    border-radius: 20px; /* Bentuk membulat */
+}
+
+.chatbox-input button {
+    background: var(--accent-color); /* Tombol kirim ungu */
+    border: none;
+    width: 40px; /* Lebar tetap */
+    height: 40px; /* Tinggi tetap */
+    border-radius: 50%; /* Bentuk bulat */
+    cursor: pointer;
+    color: #fff; /* Teks putih */
+    font-size: 1.2em; /* Ukuran ikon */
+    display: flex; /* Untuk centering ikon */
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.chatbox-input button:hover {
+    background: var(--button-hover); /* Warna hover */
+    transform: translateY(-1px);
+}
+
+.chatbox-input button:active {
+    transform: translateY(0);
+}
+
+/* Tombol Toggle Chatbox (Floating di pojok kanan bawah) */
+.chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--form-button-bg); /* Warna kuning */
+    border: none;
+    padding: 12px 18px; /* Ukuran padding */
+    border-radius: 50%; /* Bentuk bulat */
+    cursor: pointer;
+    font-size: 24px; /* Ukuran ikon */
+    color: var(--form-button-color); /* Teks gelap */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    z-index: 999; /* Di bawah chatbox container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.05);
+    background: var(--form-button-hover);
+}

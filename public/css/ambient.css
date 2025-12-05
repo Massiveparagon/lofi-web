@@ -1,0 +1,188 @@
+/* --- Variabel Font (sudah bagus) --- */
+:root {
+    --font-primary: 'VT323', monospace; 
+    --font-secondary: 'VT323', monospace; 
+}
+
+/* Import Google Fonts (pastikan koneksi internet aktif) - sudah bagus */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* --- Gaya Global untuk Body (Opsional, tapi direkomendasikan untuk konsistensi font) --- */
+body {
+    font-family: var(--font-primary); /* Terapkan font utama ke seluruh body */
+    color: #e0e0e0; /* Warna teks default yang terang */
+    background-color: #121212; /* Contoh warna background gelap untuk halaman */
+}
+
+/* --- Ambient Sounds Container --- */
+.ambient-sounds-container {
+    /* Latar belakang: Warna solid yang gelap namun lembut, cocok dengan estetika Lo-Fi */
+    background-color: #1a2a4a; /* Biru keunguan gelap yang lebih lembut */
+    /* Alternatif jika ingin sedikit transparan dengan blur: background-color: rgba(22, 33, 62, 0.9); */
+
+    /* Bentuk & Jarak */
+    border-radius: 16px; /* Sudut sedikit lebih membulat untuk kesan lembut */
+    padding: 25px 30px; /* Padding sedikit lebih besar untuk ruang bernapas */
+    margin-top: 40px; /* Jarak yang lebih jelas dari elemen di atasnya */
+    max-width: 720px; /* Sedikit lebih lebar untuk fleksibilitas */
+    margin-left: auto;
+    margin-right: auto; /* Memastikan container tetap di tengah */
+
+    /* Shadow & Border: Memberikan dimensi dan definisi yang halus */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); /* Bayangan yang lebih lembut dan menyebar */
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Border yang sedikit lebih terlihat tapi tetap subtle */
+
+    /* Efek Kaca Buram (Glassmorphism): Memberikan sentuhan modern premium */
+    backdrop-filter: blur(12px) saturate(180%); /* Blur lebih kuat, saturasi untuk pop warna */
+    -webkit-backdrop-filter: blur(12px) saturate(180%); /* Kompatibilitas Safari */
+    
+    /* Transisi untuk animasi halus (jika ada perubahan state container) */
+    transition: all 0.3s ease-in-out; 
+}
+
+/* Opsional: Efek hover untuk interaktivitas */
+.ambient-sounds-container:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); /* Bayangan sedikit lebih dalam saat hover */
+    transform: translateY(-2px); /* Sedikit naik saat hover */
+}
+
+/* --- Judul H3 di dalam container --- */
+.ambient-sounds-container h3 {
+    font-family: var(--font-secondary); /* Menggunakan font Lora */
+    text-align: center;
+    color: #E6C25A; /* Warna emas/kuning yang lebih lembut dan hangat */
+    margin-bottom: 28px; /* Jarak bawah sedikit lebih besar */
+    font-size: 1.8em; /* Ukuran font sedikit lebih besar */
+    letter-spacing: 1px; /* Jarak antar huruf sedikit lebih lebar */
+    font-weight: 700; /* Lebih tebal untuk penekanan */
+    text-shadow: 0 0 8px rgba(230, 194, 90, 0.4); /* Efek glow lembut pada teks */
+}
+
+/* --- Sound Control Group (Untuk setiap slider + label) --- */
+.sound-control-group {
+    display: flex;
+    align-items: center; /* Pusatkan label dan slider secara vertikal */
+    margin-bottom: 20px; /* Jarak antar grup kontrol sedikit lebih besar */
+    gap: 20px; /* Jarak antara label dan slider sedikit lebih besar */
+}
+
+.sound-control-group:last-child {
+    margin-bottom: 0; /* Hapus margin bawah pada item terakhir */
+}
+
+/* --- Label untuk setiap kontrol suara --- */
+.sound-control-group label {
+    font-family: var(--font-primary); /* Menggunakan font Inter */
+    flex-shrink: 0; /* Mencegah label mengecil */
+    width: 110px; /* Lebar tetap untuk label agar sejajar, sedikit lebih lebar */
+    color:#E6C25A; 
+    font-size: 1.15em; /* Ukuran font sedikit lebih besar */
+    font-weight: 400;
+    text-align: right; /* Rata kanan agar sejajar dengan slider */
+    text-shadow: 0 0 3px rgba(176, 196, 222, 0.2); /* Efek glow sangat lembut */
+}
+
+/* --- Input Range (Slider Volume) --- */
+.sound-control-group input[type="range"] {
+    -webkit-appearance: none; /* Hapus gaya default browser */
+    width: calc(100% - 130px); /* Mengisi sisa lebar setelah label dan gap yang diperbesar */
+    height: 10px; /* Tinggi track slider sedikit lebih besar */
+    background: linear-gradient(to right, #6a82fb, #fc5c7d); /* Gradasi warna Lofi (tetap) */
+    border-radius: 6px; /* Sudut membulat untuk track sedikit lebih besar */
+    outline: none; /* Hapus outline saat fokus */
+    transition: background 0.3s ease; /* Transisi halus saat interaksi */
+    cursor: pointer; /* Menunjukkan bahwa ini interaktif */
+}
+
+/* Gaya untuk "thumb" (handle yang digeser) slider */
+.sound-control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; /* Hapus gaya default browser */
+    appearance: none;
+    width: 22px; /* Lebar thumb sedikit lebih besar */
+    height: 22px; /* Tinggi thumb sedikit lebih besar */
+    background: #ffffff; /* Warna thumb putih */
+    border-radius: 50%; /* Bentuk lingkaran */
+    cursor: grab; /* Kursor saat bisa digeser */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5); /* Bayangan thumb sedikit lebih menonjol */
+    border: 2px solid rgba(255, 255, 255, 0.6); /* Border putih tipis untuk definisi */
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease; /* Transisi halus */
+}
+
+.sound-control-group input[type="range"]::-webkit-slider-thumb:active {
+    cursor: grabbing; /* Kursor saat digeser */
+    transform: scale(1.15); /* Sedikit membesar saat aktif */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7); /* Bayangan lebih kuat saat aktif */
+}
+
+/* Untuk Firefox */
+.sound-control-group input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: #ffffff;
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sound-control-group input[type="range"]::-moz-range-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.15);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+}
+
+/* Menyembunyikan elemen audio agar tidak terlihat oleh pengguna */
+.sound-control-group audio {
+    display: none;
+}
+
+/* --- Media Queries untuk Responsivitas (Opsional, tapi direkomendasikan) --- */
+@media (max-width: 768px) {
+    .ambient-sounds-container {
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    .ambient-sounds-container h3 {
+        font-size: 1.5em;
+        margin-bottom: 20px;
+    }
+
+    .sound-control-group {
+        flex-direction: column; /* Ubah ke kolom pada layar kecil */
+        align-items: flex-start; /* Rata kiri item */
+        margin-bottom: 15px;
+        gap: 8px; /* Kurangi jarak antar item */
+    }
+
+    .sound-control-group label {
+        width: auto; /* Biarkan lebar label menyesuaikan konten */
+        text-align: left; /* Rata kiri label */
+        font-size: 1em;
+    }
+
+    .sound-control-group input[type="range"] {
+        width: 100%; /* Slider mengisi penuh lebar */
+        height: 8px;
+    }
+
+    .sound-control-group input[type="range"]::-webkit-slider-thumb,
+    .sound-control-group input[type="range"]::-moz-range-thumb {
+        width: 18px; /* Thumb sedikit lebih kecil */
+        height: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ambient-sounds-container {
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 10px;
+    }
+
+    .ambient-sounds-container h3 {
+        font-size: 1.3em;
+        margin-bottom: 15px;
+    }
+}
